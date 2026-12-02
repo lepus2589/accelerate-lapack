@@ -45,6 +45,13 @@ v3.12.0][lapack-v3.12.0]. Unfortunately, there is no mention of it in the [MacOS
 [Accelerate BLAS docs][accelerate-docs] has been updated accordingly, even
 though it erroneously says, v3.12.0 will be supported with MacOS 26.
 
+**Update3**: With the release of MacOS 27.0 Golden Gate, Apple updated the
+Accelerate framework to be compatible with [Reference LAPACK
+v3.12.1][lapack-v3.12.1]. Unfortunately, there is no mention of it in the [MacOS
+27.0 Golden Gate Release Notes][macos27-release-notes], and the note in the
+[Accelerate BLAS docs][accelerate-docs] hasn't been updated accordingly. It
+still erroneously says, v3.12.0 will be supported with MacOS 26.
+
 These new interfaces are hidden behind the preprocessor defines
 `ACCELERATE_NEW_LAPACK` and `ACCELERATE_LAPACK_ILP64` and they only work, if you
 include the Accelerate C/C++ headers.
@@ -55,8 +62,10 @@ include the Accelerate C/C++ headers.
 [lapack-v3.9.1]: https://github.com/Reference-LAPACK/lapack/releases/tag/v3.9.1
 [lapack-v3.11.0]: https://github.com/Reference-LAPACK/lapack/releases/tag/v3.11.0
 [lapack-v3.12.0]: https://github.com/Reference-LAPACK/lapack/releases/tag/v3.12.0
+[lapack-v3.12.1]: https://github.com/Reference-LAPACK/lapack/releases/tag/v3.12.1
 [macos15-release-notes]: https://developer.apple.com/documentation/macos-release-notes/macos-15-release-notes
 [macos15.5-release-notes]: https://developer.apple.com/documentation/macos-release-notes/macos-15_5-release-notes
+[macos27-release-notes]: https://developer.apple.com/documentation/macos-release-notes/macos-27-release-notes
 
 - [The Problem](#the-problem)
 - [The Solution](#the-solution)
@@ -96,7 +105,7 @@ The reason for this is, that the binary symbol provided by the Accelerate
 framework is called `_dgeqrt$NEWLAPACK`, literally. This is a symbol, that no
 Fortran compiler will probably ever emit voluntarily. So, what to do?
 
-[dgeqrt-ref]: https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/CMakeLists.txt#L295-L296
+[dgeqrt-ref]: https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/CMakeLists.txt#L290-L291
 
 ## The Solution ##
 
@@ -257,9 +266,9 @@ if (CMAKE_HOST_SYSTEM_NAME MATCHES "Darwin" AND BLA_VENDOR STREQUAL "Apple")
     FetchContent_Declare(
         AccelerateLAPACK
         GIT_REPOSITORY "https://github.com/lepus2589/accelerate-lapack.git"
-        GIT_TAG v2.0.0
+        GIT_TAG v2.1.0
         SYSTEM
-        FIND_PACKAGE_ARGS 2.0.0 CONFIG NAMES AccelerateLAPACK
+        FIND_PACKAGE_ARGS 2.1.0 CONFIG NAMES AccelerateLAPACK
     )
     set(AccelerateLAPACK_INCLUDE_PACKAGING TRUE)
     FetchContent_MakeAvailable(AccelerateLAPACK)
