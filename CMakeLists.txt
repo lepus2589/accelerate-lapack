@@ -71,10 +71,16 @@ if (CMAKE_HOST_SYSTEM_NAME MATCHES "Darwin")
     # The available binary Accelerate version is determined by the MacOS system
     message(STATUS "The Darwin kernel version is: ${CMAKE_HOST_SYSTEM_VERSION}")
 
-    if (CMAKE_HOST_SYSTEM_VERSION VERSION_GREATER_EQUAL 24.5)
+    if (CMAKE_HOST_SYSTEM_VERSION VERSION_GREATER_EQUAL 27.0)
+        # Mac OS X 27.0 Golden Gate or later
+        message(STATUS "The MacOS version is: >=27.0")
+        set(MINIMUM_MACOS_SDK_VERSION 27.0)
+        set(ACCELERATE_NEW_LAPACK_VERSION 3.12.1)
+    elseif (CMAKE_HOST_SYSTEM_VERSION VERSION_GREATER_EQUAL 24.5)
         # Mac OS X 15.5 Sequoia or later
         message(STATUS "The MacOS version is: >=15.5")
         set(MINIMUM_MACOS_SDK_VERSION 15.5)
+        set(MAXIMUM_MACOS_SDK_VERSION 26.6)
         set(ACCELERATE_NEW_LAPACK_VERSION 3.12.0)
     elseif (CMAKE_HOST_SYSTEM_VERSION VERSION_GREATER_EQUAL 24.0)
         # Mac OS X 15.0 Sequoia or later
